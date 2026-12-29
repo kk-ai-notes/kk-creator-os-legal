@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KK Creator OS — Desktop Video Publishing Workbench</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 24px; line-height: 1.7; color: #18181b; background: #fafafa; }
+    .card { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 36px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .subtitle { color: #52525b; margin: 0 0 24px; font-size: 15px; }
+    h2 { font-size: 18px; margin: 28px 0 10px; }
+    ul { padding-left: 20px; }
+    a { color: #09090b; text-decoration: underline; text-underline-offset: 3px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #d4d4d8; background: #ffffff; text-decoration: none; font-weight: 500; font-size: 14px; }
+    .btn-primary { background: #18181b; color: #ffffff; border-color: #18181b; }
+    footer { margin-top: 28px; font-size: 13px; color: #71717a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>KK Creator OS</h1>
+    <p class="subtitle">Personal desktop video publishing workbench for KK AI Notes (<code>@ainotes_kk</code>).</p>
+    <p>
+      <strong>KK Creator OS</strong> is a local desktop application built for authoring captions, managing bilingual short-form videos,
+      and uploading original video content directly to the creator's own authorized social media accounts through official Open APIs
+      (including TikTok Login Kit, TikTok Content Posting API, Instagram Graph API, YouTube Data API, and X API).
+    </p>
+    <h2>Key Capabilities</h2>
+    <ul>
+      <li>Local-first video preparation, chapter generation, and bilingual caption editing on Windows desktop.</li>
+      <li>Official OAuth 2.0 PKCE authorization using loopback callback (<code>http://127.0.0.1:53682/tiktok/callback</code>).</li>
+      <li>Direct file upload (<code>FILE_UPLOAD</code>) to TikTok Inbox drafts or Direct Post with explicit creator confirmation, privacy selection, and duration checks.</li>
+      <li>Zero external server tracking: OAuth tokens and local media stay strictly on the creator's own computer.</li>
+    </ul>
+    <div class="links">
+      <a class="btn btn-primary" href="./terms.html">Terms of Service</a>
+      <a class="btn" href="./privacy.html">Privacy Policy</a>
+      <a class="btn" href="./data-deletion.html">Data Deletion Instructions</a>
+    </div>
+    <footer>
+      Operated by KK AI Notes · Contact: <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — KK Creator OS</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 24px; line-height: 1.75; color: #18181b; background: #fafafa; }
+    .card { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 36px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    h1 { font-size: 26px; margin: 0 0 6px; }
+    .meta { color: #71717a; font-size: 13px; margin-bottom: 24px; }
+    h2 { font-size: 17px; margin: 24px 0 8px; }
+    ul { padding-left: 20px; }
+    a { color: #09090b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Privacy Policy</h1>
+    <div class="meta">Effective Date: December 29, 2026 · Application: KK Creator OS</div>
+
+    <h2>1. Overview</h2>
+    <p>
+      <strong>KK Creator OS</strong> is a local-first Windows desktop application. Protecting user privacy is built into its architecture:
+      there is no external developer backend server that collects, stores, or processes your social media credentials or media files.
+    </p>
+
+    <h2>2. Data Accessed via Official APIs</h2>
+    <p>When you explicitly authorize an account (such as TikTok or Instagram), KK Creator OS requests only the minimum scopes required to publish your videos:</p>
+    <ul>
+      <li><strong>TikTok (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>)</strong>: Reads your basic creator profile identifier (<code>open_id</code>, display name) and creator posting capabilities (allowed privacy options and maximum video duration), and uploads videos you explicitly select to your TikTok inbox or profile.</li>
+      <li><strong>Instagram (<code>instagram_basic</code>, <code>instagram_content_publish</code>)</strong>: Verifies your connected professional Instagram account ID and username and uploads local MP4 videos directly to Meta's official Graph API endpoint.</li>
+    </ul>
+
+    <h2>3. Local Storage and Security</h2>
+    <p>
+      All OAuth access tokens, refresh tokens, drafts, and video files are stored exclusively on your local desktop computer.
+      Tokens are encrypted at rest using the operating system's native credential protection API (Windows DPAPI via Electron <code>safeStorage</code>).
+      KK Creator OS never transmits tokens or user data to any third-party analytics, advertising, or external storage service.
+    </p>
+
+    <h2>4. Data Sharing</h2>
+    <p>
+      KK Creator OS does not sell, rent, trade, or share your personal information with any third party.
+      Network requests containing your video file and caption are sent directly from your desktop machine to the official API endpoints of the platform you choose to publish to.
+    </p>
+
+    <h2>5. Data Retention and Deletion</h2>
+    <p>
+      Tokens remain stored locally only while your account is connected. You can delete all stored tokens at any time by clicking
+      <strong>Disconnect</strong> in KK Creator OS Settings, deleting local app data, or revoking authorization in your TikTok or Instagram account settings.
+      Full instructions are available on our <a href="./data-deletion.html">Data Deletion page</a>.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy, email <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>.
+      See also our <a href="./terms.html">Terms of Service</a> and <a href="./index.html">Home</a>.
+    </p>
+  </div>
+</body>
+</html>
