@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Integration Guide — KK Creator OS</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" href="./favicon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="KK Creator OS icon" class="brand-icon" />
+        <span>KK Creator OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./docs.html" class="active">TikTok Guide</a>
+        <a href="./tools.html">Pre-Flight Tools</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge">Documentation · Official API Workflow</span>
+      <h1>TikTok Login Kit &amp; Content Posting API Guide</h1>
+      <p>Complete reference for connecting a TikTok creator account in KK Creator OS on Windows desktop and uploading videos safely via official v2 endpoints.</p>
+    </div>
+  </section>
+
+  <main class="container-narrow">
+    <article class="prose">
+      <h2>1. System Requirements</h2>
+      <ul>
+        <li>Windows 10 or Windows 11 (64-bit, x64)</li>
+        <li>KK Creator OS Desktop v2.0.5 or later</li>
+        <li>Local loopback port <code>53682</code> available during OAuth sign-in</li>
+        <li>H.264 / AAC MP4 video file up to 10 minutes (600 seconds)</li>
+      </ul>
+
+      <h2>2. OAuth 2.0 PKCE Authorization (Desktop Flow)</h2>
+      <p>
+        KK Creator OS implements TikTok Login Kit for Desktop using Proof Key for Code Exchange (PKCE):
+      </p>
+      <ol>
+        <li>Open <strong>Settings &rarr; Official Open API Center &rarr; TikTok Content Posting API v2</strong>.</li>
+        <li>Click <strong>OAuth Authorize TikTok</strong>. The app generates a 64-character unreserved <code>code_verifier</code> and its lowercase hexadecimal SHA-256 <code>code_challenge</code> (<code>code_challenge_method=S256</code>).</li>
+        <li>The system browser opens <code>https://www.tiktok.com/v2/auth/authorize/</code> requesting scopes <code>user.info.basic</code>, <code>video.upload</code>, and <code>video.publish</code>.</li>
+        <li>After you approve permissions on TikTok, TikTok redirects to <code>http://127.0.0.1:53682/tiktok/callback</code>.</li>
+        <li>KK Creator OS exchanges the authorization code at <code>POST https://open.tiktokapis.com/v2/oauth/token/</code>, encrypts the tokens via Windows DPAPI, and verifies your creator profile via <code>/v2/user/info/</code> and <code>/v2/post/publish/creator_info/query/</code>.</li>
+      </ol>
+
+      <h2>3. Requested Scopes &amp; Purpose</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scope</th>
+              <th>API Endpoint Used</th>
+              <th>Purpose in KK Creator OS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>user.info.basic</code></td>
+              <td><code>GET /v2/user/info/</code></td>
+              <td>Displays the connected TikTok creator name and <code>open_id</code> in Settings so you always confirm which account is linked.</td>
+            </tr>
+            <tr>
+              <td><code>video.upload</code></td>
+              <td><code>POST /v2/post/publish/inbox/video/init/</code></td>
+              <td>Uploads your local MP4 to your TikTok App Inbox as an editable draft.</td>
+            </tr>
+            <tr>
+              <td><code>video.publish</code></td>
+              <td><code>POST /v2/post/publish/creator_info/query/</code><br /><code>POST /v2/post/publish/video/init/</code><br /><code>POST /v2/post/publish/status/fetch/</code></td>
+              <td>Queries allowed privacy levels and duration limits, then publishes directly to your TikTok profile with your chosen caption and privacy setting.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Pre-Flight Review &amp; Publishing Flow</h2>
+      <p>Before uploading a video to TikTok, KK Creator OS runs four deterministic checks:</p>
+      <ol>
+        <li><strong>Creator Info Query</strong>: Calls <code>/v2/post/publish/creator_info/query/</code> to verify allowed <code>privacy_level_options</code> and <code>max_video_post_duration_sec</code>.</li>
+        <li><strong>Duration Check</strong>: Probes the selected local MP4 via <code>ffprobe</code>. If duration exceeds the creator's maximum allowed length (default 600s), the upload is blocked locally before sending any bytes.</li>
+        <li><strong>Explicit Confirmation Modal</strong>: Displays the exact target video filename, delivery mode (Inbox Draft vs Direct Post), caption, and privacy setting (<code>PUBLIC_TO_EVERYONE</code>, <code>MUTUAL_FOLLOW_FRIENDS</code>, or <code>SELF_ONLY</code>).</li>
+        <li><strong>Chunked Stream &amp; Status Poll</strong>: Uploads the video via <code>PUT</code> in 10 MB slices with <code>Content-Range</code> headers, then polls <code>/v2/post/publish/status/fetch/</code> until TikTok reports <code>PUBLISH_COMPLETE</code> or <code>SEND_TO_USER_INBOX</code>.</li>
+      </ol>
+
+      <h2>5. Token Refresh &amp; Revoking Access</h2>
+      <p>
+        Access tokens automatically refresh using the locally encrypted <code>refresh_token</code> when within 5 minutes of expiry.
+        To revoke access at any time, click <strong>Disconnect</strong> in KK Creator OS Settings or remove <strong>KK Creator OS</strong>
+        under <em>TikTok App &rarr; Settings and privacy &rarr; Security and permissions &rarr; Apps and services permissions</em>.
+        See our <a href="./data-deletion.html">Data Deletion Instructions</a> and <a href="./privacy.html">Privacy Policy</a> for full details.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./icon.png" alt="KK Creator OS" class="brand-icon" />
+            <span>KK Creator OS</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;max-width:340px;">
+            Local-first Windows desktop video publishing workbench operated by KK AI Notes (<code>@ainotes_kk</code>).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="./index.html">Overview</a>
+          <a href="./features.html">Features &amp; Platforms</a>
+          <a href="./tools.html">Pre-Flight Tools</a>
+          <a href="./changelog.html">Release Notes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./docs.html">TikTok Integration Guide</a>
+          <a href="./support.html">Support &amp; FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./data-deletion.html">Data Deletion</a>
+          <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 KK AI Notes · KK Creator OS Desktop Workbench</span>
+        <span>Official APIs only · Local Windows DPAPI storage</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

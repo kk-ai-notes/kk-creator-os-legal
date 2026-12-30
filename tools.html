@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Pre-Flight Tools — KK Creator OS</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" href="./favicon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="KK Creator OS icon" class="brand-icon" />
+        <span>KK Creator OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./docs.html">TikTok Guide</a>
+        <a href="./tools.html" class="active">Pre-Flight Tools</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge">Free Browser Utilities · Zero Sign-In Required</span>
+      <h1>Creator Pre-Flight &amp; Chapter Validators</h1>
+      <p>Interactive web editions of the validation checks built into KK Creator OS Desktop. All checks execute 100% locally in your browser.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:28px;">
+      <section class="card">
+        <h2 style="margin:0 0 6px;color:#14192b;font-size:21px;">1. TikTok &amp; Reels Caption / Duration Pre-Flight Simulator</h2>
+        <p style="margin:0 0 18px;color:#4b5563;font-size:14.5px;">Verify caption length, recommended hashtag counts, video duration ceilings, and preview the TikTok Content Posting API v2 payload structure.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="field">
+              <label for="pf-caption">Video Caption / Title</label>
+              <textarea id="pf-caption">Hands-on breakdown: how I automate multi-platform video publishing from one desktop workspace.</textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="pf-tags">Hashtags</label>
+                <input id="pf-tags" type="text" value="AIWorkflow, VideoEditing, TikTokTips, TechCreator" />
+              </div>
+              <div class="field">
+                <label for="pf-duration">Video Duration (seconds)</label>
+                <input id="pf-duration" type="number" min="1" max="3600" value="75" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="pf-mode">TikTok API Mode</label>
+                <select id="pf-mode">
+                  <option value="direct_post">Direct Post (video.publish)</option>
+                  <option value="inbox_draft">Inbox Draft (video.upload)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pf-privacy">Privacy Level</label>
+                <select id="pf-privacy">
+                  <option value="PUBLIC_TO_EVERYONE">PUBLIC_TO_EVERYONE</option>
+                  <option value="MUTUAL_FOLLOW_FRIENDS">MUTUAL_FOLLOW_FRIENDS</option>
+                  <option value="SELF_ONLY">SELF_ONLY</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div id="pf-results" aria-live="polite"></div>
+            <pre style="margin-top:12px;"><code id="pf-preview"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 6px;color:#14192b;font-size:21px;">2. Video Chapter Timestamp Validator</h2>
+        <p style="margin:0 0 18px;color:#4b5563;font-size:14.5px;">Ensure timestamps begin at <code>00:00</code> and keep chapter titles concise for clean rendering across video platforms.</p>
+        <div class="tool-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label for="ch-input">Chapters (one per line: <code>MM:SS Title</code>)</label>
+            <textarea id="ch-input" style="min-height:175px;">00:00 Why official APIs matter
+00:45 OAuth 2.0 PKCE setup
+02:10 Pre-flight duration checks
+03:30 Chunked upload demo
+04:50 Publishing checklist</textarea>
+          </div>
+          <div id="ch-output" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./icon.png" alt="KK Creator OS" class="brand-icon" />
+            <span>KK Creator OS</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;max-width:340px;">
+            Local-first Windows desktop video publishing workbench operated by KK AI Notes (<code>@ainotes_kk</code>).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="./index.html">Overview</a>
+          <a href="./features.html">Features &amp; Platforms</a>
+          <a href="./tools.html">Pre-Flight Tools</a>
+          <a href="./changelog.html">Release Notes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./docs.html">TikTok Integration Guide</a>
+          <a href="./support.html">Support &amp; FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./data-deletion.html">Data Deletion</a>
+          <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 KK AI Notes · KK Creator OS Desktop Workbench</span>
+        <span>Official APIs only · Local Windows DPAPI storage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

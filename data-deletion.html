@@ -4,38 +4,98 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>User Data Deletion — KK Creator OS</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 24px; line-height: 1.75; color: #18181b; background: #fafafa; }
-    .card { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 36px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    h1 { font-size: 26px; margin: 0 0 6px; }
-    .meta { color: #71717a; font-size: 13px; margin-bottom: 24px; }
-    h2 { font-size: 17px; margin: 24px 0 8px; }
-    ol { padding-left: 20px; }
-    a { color: #09090b; }
-  </style>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" href="./favicon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="card">
-    <h1>User Data Deletion Instructions</h1>
-    <div class="meta">Application: KK Creator OS</div>
-    <p>
-      <strong>KK Creator OS</strong> stores all OAuth tokens and publishing records strictly on your local desktop computer and does not maintain any external cloud database of user data.
-    </p>
-    <h2>How to Delete Your Data</h2>
-    <ol>
-      <li><strong>Inside KK Creator OS</strong>: Open <em>Settings &amp; Accounts → Official Open API Center</em> and click <strong>Disconnect</strong> on TikTok, Instagram, YouTube, or X. This immediately clears the locally encrypted OAuth tokens from your machine.</li>
-      <li><strong>Revoke Platform Access</strong>:
-        <ul>
-          <li>TikTok: Open TikTok App → <em>Settings and privacy → Security and permissions → Apps and services permissions</em> → remove <strong>KK Creator OS</strong>.</li>
-          <li>Instagram / Meta: Open Instagram → <em>Settings → Website permissions → Apps and websites</em> → remove <strong>KK Reels Studio</strong>.</li>
-        </ul>
-      </li>
-      <li><strong>Full Local Purge</strong>: Remove the local application database directory on your computer to erase all remaining local drafts and metadata.</li>
-    </ol>
-    <p>
-      For any assistance with data deletion, contact <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>.
-      Return to <a href="./index.html">Home</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a>.
-    </p>
-  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="KK Creator OS icon" class="brand-icon" />
+        <span>KK Creator OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./docs.html">TikTok Guide</a>
+        <a href="./tools.html">Pre-Flight Tools</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge">Data Controls</span>
+      <h1>User Data Deletion Instructions</h1>
+      <p>How to disconnect connected accounts and erase locally encrypted tokens in KK Creator OS.</p>
+    </div>
+  </section>
+
+  <main class="container-narrow">
+    <article class="prose">
+      <p>
+        <strong>KK Creator OS</strong> stores all OAuth tokens and publishing records strictly on your local desktop computer and does not maintain any external cloud database of user data.
+      </p>
+      <h2>How to Delete Your Data</h2>
+      <ol>
+        <li><strong>Inside KK Creator OS</strong>: Open <em>Settings &amp; Accounts &rarr; Official Open API Center</em> and click <strong>Disconnect</strong> on TikTok, Instagram, YouTube, or X. This immediately clears the locally encrypted OAuth tokens from your machine.</li>
+        <li><strong>Revoke Platform Access</strong>:
+          <ul>
+            <li>TikTok: Open TikTok App &rarr; <em>Settings and privacy &rarr; Security and permissions &rarr; Apps and services permissions</em> &rarr; remove <strong>KK Creator OS</strong>.</li>
+            <li>Instagram / Meta: Open Instagram &rarr; <em>Settings &rarr; Website permissions &rarr; Apps and websites</em> &rarr; remove <strong>KK Reels Studio</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Full Local Purge</strong>: Remove the local application database directory on your computer to erase all remaining local drafts and metadata.</li>
+      </ol>
+      <p>
+        For any assistance with data deletion, contact <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>.
+        Return to <a href="./index.html">Home</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./icon.png" alt="KK Creator OS" class="brand-icon" />
+            <span>KK Creator OS</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;max-width:340px;">
+            Local-first Windows desktop video publishing workbench operated by KK AI Notes (<code>@ainotes_kk</code>).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="./index.html">Overview</a>
+          <a href="./features.html">Features &amp; Platforms</a>
+          <a href="./tools.html">Pre-Flight Tools</a>
+          <a href="./changelog.html">Release Notes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./docs.html">TikTok Integration Guide</a>
+          <a href="./support.html">Support &amp; FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./data-deletion.html">Data Deletion</a>
+          <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 KK AI Notes · KK Creator OS Desktop Workbench</span>
+        <span>Official APIs only · Local Windows DPAPI storage</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

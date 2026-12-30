@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — KK Creator OS</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" href="./favicon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="KK Creator OS icon" class="brand-icon" />
+        <span>KK Creator OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./docs.html">TikTok Guide</a>
+        <a href="./tools.html">Pre-Flight Tools</a>
+        <a href="./changelog.html" class="active">Changelog</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge">Desktop Release History</span>
+      <h1>Release Notes &amp; Changelog</h1>
+      <p>Verified desktop milestones for KK Creator OS (Windows x64 NSIS installer with SHA-256 integrity verification).</p>
+    </div>
+  </section>
+
+  <main class="container-narrow">
+    <article class="prose">
+      <h2>v2.0.5 — December 29, 2026</h2>
+      <ul>
+        <li>Aligned TikTok Login Kit for Desktop PKCE <code>code_challenge</code> with TikTok's lowercase hexadecimal SHA-256 specification (64-char hex digest).</li>
+        <li>Improved loopback OAuth callback feedback page so users see token-exchange status accurately in the desktop window.</li>
+        <li>Expanded automated unit test coverage to 51 test suites (317 passing tests).</li>
+      </ul>
+
+      <h2>v2.0.4 — December 29, 2026</h2>
+      <ul>
+        <li>Added TikTok <code>POST /v2/post/publish/creator_info/query/</code> pre-flight check to align <code>privacy_level_options</code> and enforce <code>max_video_post_duration_sec</code> before initiating uploads.</li>
+        <li>Enabled TikTok private draft uploads (<code>direct_post</code> + <code>SELF_ONLY</code>) under draft mode while preserving zero-request guards against unintended public posts.</li>
+        <li>Added local <code>ffprobe</code> pre-flight duration ceilings for TikTok (600s / 10 min) and Instagram Reels (900s / 15 min).</li>
+        <li>Added explicit Instagram Graph API direct-publish prompt in the publishing panel.</li>
+      </ul>
+
+      <h2>v2.0.3 — December 28, 2026</h2>
+      <ul>
+        <li>Unified multi-platform video chapter template with concise titles, episode summaries, inline editing, and conversational refinement.</li>
+        <li>Added platform-native hashtag copy rules and sequential chip paste mode.</li>
+        <li>Added hard-delete disk cleanup and automated pruning for legacy installers and temporary caches.</li>
+      </ul>
+
+      <h2>v2.0.2 — December 28, 2026</h2>
+      <ul>
+        <li>Upgraded hardware NVENC and libx264 mastering presets for high-detail 1080p60 output.</li>
+        <li>Resolved queue snapshot race conditions and added explicit force-cancel controls for long-running tasks.</li>
+      </ul>
+
+      <h2>v1.8.2 — December 25, 2026</h2>
+      <ul>
+        <li>Introduced true network-byte progress tracking with 60-second stall detection across TikTok, Instagram, YouTube, and X chunked uploads.</li>
+        <li>Added atomic SQLite writes and daily rotating backup health monitoring.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./icon.png" alt="KK Creator OS" class="brand-icon" />
+            <span>KK Creator OS</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;max-width:340px;">
+            Local-first Windows desktop video publishing workbench operated by KK AI Notes (<code>@ainotes_kk</code>).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="./index.html">Overview</a>
+          <a href="./features.html">Features &amp; Platforms</a>
+          <a href="./tools.html">Pre-Flight Tools</a>
+          <a href="./changelog.html">Release Notes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./docs.html">TikTok Integration Guide</a>
+          <a href="./support.html">Support &amp; FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./data-deletion.html">Data Deletion</a>
+          <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 KK AI Notes · KK Creator OS Desktop Workbench</span>
+        <span>Official APIs only · Local Windows DPAPI storage</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

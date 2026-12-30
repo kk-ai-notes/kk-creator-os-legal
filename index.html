@@ -3,46 +3,261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KK Creator OS — Desktop Video Publishing Workbench</title>
-  <style>
-    :root { color-scheme: light; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 24px; line-height: 1.7; color: #18181b; background: #fafafa; }
-    .card { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 36px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
-    .subtitle { color: #52525b; margin: 0 0 24px; font-size: 15px; }
-    h2 { font-size: 18px; margin: 28px 0 10px; }
-    ul { padding-left: 20px; }
-    a { color: #09090b; text-decoration: underline; text-underline-offset: 3px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #d4d4d8; background: #ffffff; text-decoration: none; font-weight: 500; font-size: 14px; }
-    .btn-primary { background: #18181b; color: #ffffff; border-color: #18181b; }
-    footer { margin-top: 28px; font-size: 13px; color: #71717a; }
-  </style>
+  <title>KK Creator OS — Desktop Video Publishing Workbench for Creators</title>
+  <meta name="description" content="KK Creator OS is a local-first Windows desktop workbench for preparing bilingual videos, chapters, captions, and publishing directly through official platform APIs including TikTok Login Kit and Content Posting API." />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" href="./favicon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="card">
-    <h1>KK Creator OS</h1>
-    <p class="subtitle">Personal desktop video publishing workbench for KK AI Notes (<code>@ainotes_kk</code>).</p>
-    <p>
-      <strong>KK Creator OS</strong> is a local desktop application built for authoring captions, managing bilingual short-form videos,
-      and uploading original video content directly to the creator's own authorized social media accounts through official Open APIs
-      (including TikTok Login Kit, TikTok Content Posting API, Instagram Graph API, YouTube Data API, and X API).
-    </p>
-    <h2>Key Capabilities</h2>
-    <ul>
-      <li>Local-first video preparation, chapter generation, and bilingual caption editing on Windows desktop.</li>
-      <li>Official OAuth 2.0 PKCE authorization using loopback callback (<code>http://127.0.0.1:53682/tiktok/callback</code>).</li>
-      <li>Direct file upload (<code>FILE_UPLOAD</code>) to TikTok Inbox drafts or Direct Post with explicit creator confirmation, privacy selection, and duration checks.</li>
-      <li>Zero external server tracking: OAuth tokens and local media stay strictly on the creator's own computer.</li>
-    </ul>
-    <div class="links">
-      <a class="btn btn-primary" href="./terms.html">Terms of Service</a>
-      <a class="btn" href="./privacy.html">Privacy Policy</a>
-      <a class="btn" href="./data-deletion.html">Data Deletion Instructions</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="KK Creator OS icon" class="brand-icon" />
+        <span>KK Creator OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html" class="active">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./docs.html">TikTok Guide</a>
+        <a href="./tools.html">Pre-Flight Tools</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./support.html">Support</a>
+      </nav>
     </div>
-    <footer>
-      Operated by KK AI Notes · Contact: <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
-    </footer>
-  </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Desktop App v2.0.5 · Windows 10 / 11 (x64) · Local-First</span>
+          <h1>Publish original creator videos with official API precision.</h1>
+          <p class="lead">
+            <strong>KK Creator OS</strong> is a Windows desktop publishing workbench built for independent tech and AI educators
+            (<code>@ainotes_kk</code>). Prepare subtitles, structured chapters, bilingual captions, and upload local MP4 files
+            through official OAuth 2.0 APIs—with strict pre-flight checks, zero cloud credential storage, and full creator control.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="./docs.html">Read TikTok Integration Guide</a>
+            <a class="btn btn-accent" href="./tools.html">Open Live Pre-Flight Validator</a>
+            <a class="btn" href="./features.html">Explore Platform Matrix</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Application overview card">
+          <div class="hero-app-head">
+            <img src="./icon.png" alt="KK Creator OS App Icon" class="hero-app-icon" />
+            <div>
+              <div style="font-weight:700;font-size:18px;color:#14192b;">KK Creator OS</div>
+              <div style="font-size:13px;color:#6b7280;">Release v2.0.5 · Electron + TypeScript Desktop</div>
+            </div>
+          </div>
+          <div class="stat-list">
+            <div class="stat-box">
+              <div class="k">TikTok API</div>
+              <div class="v">Login Kit + Direct Post</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Auth Standard</div>
+              <div class="v">OAuth 2.0 PKCE (S256)</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Upload Engine</div>
+              <div class="v">10 MB Chunked Stream</div>
+            </div>
+            <div class="stat-box">
+              <div class="k">Token Storage</div>
+              <div class="v">Local Windows DPAPI</div>
+            </div>
+          </div>
+          <p style="margin:14px 0 0;font-size:13px;color:#6b7280;">
+            Every publishing request requires explicit pre-flight confirmation by the creator before any network bytes leave the desktop machine.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How KK Creator OS Works End-to-End</h2>
+          <p>Designed around platform compliance guidelines: creators review metadata, verify account capabilities, and explicitly confirm visibility before every upload.</p>
+        </div>
+
+        <div class="card" data-tab-group>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab-target="oauth">1. OAuth 2.0 PKCE Login</button>
+            <button type="button" class="tab-btn" data-tab-target="preflight">2. Creator Info &amp; Pre-Flight</button>
+            <button type="button" class="tab-btn" data-tab-target="upload">3. Chunked FILE_UPLOAD</button>
+            <button type="button" class="tab-btn" data-tab-target="security">4. Local-First Security</button>
+          </div>
+
+          <div class="tab-panel active" data-tab-panel="oauth">
+            <h3>Desktop Loopback OAuth 2.0 with PKCE (S256)</h3>
+            <p>
+              In <strong>Settings &rarr; Official Open API Center</strong>, clicking <em>OAuth Authorize TikTok</em> starts an ephemeral loopback HTTP listener on
+              <code>http://127.0.0.1:53682/tiktok/callback</code> and opens TikTok's official authorization consent screen in the user's system browser.
+              KK Creator OS requests only <code>user.info.basic</code>, <code>video.upload</code>, and <code>video.publish</code>, exchanges the authorization code
+              using a SHA-256 hex <code>code_challenge</code> / <code>code_verifier</code> pair, and shuts down the temporary callback listener immediately.
+            </p>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="preflight">
+            <h3>Live Capability Query Before Uploading a Single Byte</h3>
+            <p>
+              Before initializing any upload, KK Creator OS queries <code>POST /v2/post/publish/creator_info/query/</code> to display the authenticated creator profile,
+              inspect <code>privacy_level_options</code> (e.g., <code>PUBLIC_TO_EVERYONE</code>, <code>MUTUAL_FOLLOW_FRIENDS</code>, <code>SELF_ONLY</code>),
+              and enforce <code>max_video_post_duration_sec</code> via local <code>ffprobe</code> analysis. Videos exceeding platform limits are blocked locally before network transfer begins.
+            </p>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="upload">
+            <h3>Resumable 10 MB Streaming &amp; Honest Status Polling</h3>
+            <p>
+              KK Creator OS supports both <strong>Inbox Draft</strong> (<code>/v2/post/publish/inbox/video/init/</code>) and <strong>Direct Post</strong>
+              (<code>/v2/post/publish/video/init/</code>) using <code>FILE_UPLOAD</code>. Local MP4 files are streamed directly from disk in 10 MB slices with
+              real-time progress reporting and stall detection, followed by polling <code>/v2/post/publish/status/fetch/</code> until TikTok confirms completion or draft delivery.
+            </p>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="security">
+            <h3>Zero Cloud Intermediary — Encrypted Strictly on Your PC</h3>
+            <p>
+              There is no external backend server holding user tokens or media files. Access tokens and refresh tokens are encrypted at rest via Windows DPAPI
+              (Electron <code>safeStorage</code>) inside the local SQLite database. Disconnecting an account purges all stored credentials immediately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Core Modules</h2>
+          <p>Built for daily creator production across short-form and long-form video channels.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>TikTok Content Posting API v2</h3>
+            <p>Supports both Inbox Drafts and Direct Post with automatic <code>creator_info</code> privacy alignment, duration guards (600s cap), and real-time status polling.</p>
+          </article>
+          <article class="card">
+            <h3>Instagram Reels Graph API</h3>
+            <p>Native binary MP4 transfer directly to Meta's <code>rupload</code> resumable endpoint with 15-minute duration pre-flight checks—no public video server required.</p>
+          </article>
+          <article class="card">
+            <h3>YouTube Data API v3</h3>
+            <p>Resumable 16:9 uploads, native scheduled <code>publishAt</code> timestamps, multi-language SRT caption tracks, playlist assignment, and brand-channel isolation.</p>
+          </article>
+          <article class="card">
+            <h3>Subtitle &amp; Chapter Studio</h3>
+            <p>Generates platform-compliant video chapters, concise episode summaries, and platform-native hashtag formatting from local SRT transcripts.</p>
+          </article>
+          <article class="card">
+            <h3>Pre-Flight Publish Safety Guards</h3>
+            <p>Main-process guards prevent accidental public publishing in draft mode, block expired schedules, and stop duplicate uploads with business-key idempotency.</p>
+          </article>
+          <article class="card">
+            <h3>Automated Local Backups</h3>
+            <p>Atomic SQLite writes with daily rotating backups, pre-upgrade snapshots, and strict one-click cleanup for temporary render caches.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Try the TikTok Pre-Flight Validator</h2>
+          <p>Test how KK Creator OS validates caption limits, video duration, and API payloads locally before upload. Runs 100% in your browser—no sign-in required.</p>
+        </div>
+        <div class="card tool-grid">
+          <div>
+            <div class="field">
+              <label for="pf-caption">Video Caption / Title</label>
+              <textarea id="pf-caption">3 steps to build a clean desktop AI creator workflow in 2026</textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="pf-tags">Hashtags (comma or space separated)</label>
+                <input id="pf-tags" type="text" value="AITools, CreatorWorkflow, Productivity, TechTips" />
+              </div>
+              <div class="field">
+                <label for="pf-duration">Video Duration (seconds)</label>
+                <input id="pf-duration" type="number" min="1" max="3600" value="65" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="pf-mode">TikTok Delivery Mode</label>
+                <select id="pf-mode">
+                  <option value="direct_post">Direct Post (video.publish)</option>
+                  <option value="inbox_draft">Inbox Draft (video.upload)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pf-privacy">Privacy Level (creator_info aligned)</label>
+                <select id="pf-privacy">
+                  <option value="PUBLIC_TO_EVERYONE">PUBLIC_TO_EVERYONE</option>
+                  <option value="MUTUAL_FOLLOW_FRIENDS">MUTUAL_FOLLOW_FRIENDS</option>
+                  <option value="SELF_ONLY">SELF_ONLY</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div id="pf-results" aria-live="polite"></div>
+            <pre style="margin-top:12px;"><code id="pf-preview"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./icon.png" alt="KK Creator OS" class="brand-icon" />
+            <span>KK Creator OS</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;max-width:340px;">
+            Local-first Windows desktop video publishing workbench operated by KK AI Notes (<code>@ainotes_kk</code>).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="./index.html">Overview</a>
+          <a href="./features.html">Features &amp; Platforms</a>
+          <a href="./tools.html">Pre-Flight Tools</a>
+          <a href="./changelog.html">Release Notes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./docs.html">TikTok Integration Guide</a>
+          <a href="./support.html">Support &amp; FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./data-deletion.html">Data Deletion</a>
+          <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 KK AI Notes · KK Creator OS Desktop Workbench</span>
+        <span>Official APIs only · Local Windows DPAPI storage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
 </body>
 </html>

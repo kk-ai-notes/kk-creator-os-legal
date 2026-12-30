@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; FAQ — KK Creator OS</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
+  <link rel="apple-touch-icon" href="./favicon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="KK Creator OS icon" class="brand-icon" />
+        <span>KK Creator OS</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./docs.html">TikTok Guide</a>
+        <a href="./tools.html">Pre-Flight Tools</a>
+        <a href="./changelog.html">Changelog</a>
+        <a href="./support.html" class="active">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="badge">Help Center</span>
+      <h1>Support &amp; Frequently Asked Questions</h1>
+      <p>Troubleshooting answers for OAuth authorization, video duration limits, privacy alignment, and account data removal.</p>
+    </div>
+  </section>
+
+  <main class="container-narrow" style="padding:28px 24px 48px;">
+    <details class="faq" open>
+      <summary>Does KK Creator OS store my TikTok tokens or videos on a cloud server?</summary>
+      <p>No. KK Creator OS is a strictly local-first Windows desktop application. OAuth access tokens and refresh tokens are encrypted locally via Windows DPAPI, and MP4 files stream directly from your desktop machine to official platform APIs.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Why was my video blocked before uploading to TikTok or Instagram Reels?</summary>
+      <p>KK Creator OS runs a local <code>ffprobe</code> duration pre-flight check before sending any network bytes. TikTok Content Posting API enforces a 10-minute (600-second) maximum (or the creator's <code>max_video_post_duration_sec</code>), and Instagram Reels Graph API enforces a 15-minute (900-second) maximum.</p>
+    </details>
+
+    <details class="faq">
+      <summary>What is the difference between TikTok Inbox Draft and Direct Post?</summary>
+      <p><strong>Inbox Draft</strong> (<code>video.upload</code>) uploads your MP4 to your TikTok mobile app inbox so you can add sounds or final edits before posting. <strong>Direct Post</strong> (<code>video.publish</code>) uploads the video along with your title, hashtags, and chosen privacy level (<code>PUBLIC_TO_EVERYONE</code>, <code>MUTUAL_FOLLOW_FRIENDS</code>, or <code>SELF_ONLY</code>).</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I disconnect my account and delete local tokens?</summary>
+      <p>Click <strong>Disconnect</strong> in KK Creator OS Settings to erase locally encrypted tokens immediately, and optionally revoke access inside TikTok App Settings or Instagram Website Permissions. Full steps are on our <a href="./data-deletion.html">Data Deletion page</a>.</p>
+    </details>
+
+    <div class="card" style="margin-top:24px;">
+      <h3>Direct Developer Support</h3>
+      <p>Need help with KK Creator OS desktop setup, API permissions, or privacy requests? Email <a href="mailto:yk1994818@gmail.com"><strong>yk1994818@gmail.com</strong></a> (typical response within 1–2 business days).</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./docs.html">Read TikTok Guide</a>
+        <a class="btn" href="./privacy.html">Privacy Policy</a>
+        <a class="btn" href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./icon.png" alt="KK Creator OS" class="brand-icon" />
+            <span>KK Creator OS</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;max-width:340px;">
+            Local-first Windows desktop video publishing workbench operated by KK AI Notes (<code>@ainotes_kk</code>).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="./index.html">Overview</a>
+          <a href="./features.html">Features &amp; Platforms</a>
+          <a href="./tools.html">Pre-Flight Tools</a>
+          <a href="./changelog.html">Release Notes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="./docs.html">TikTok Integration Guide</a>
+          <a href="./support.html">Support &amp; FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./data-deletion.html">Data Deletion</a>
+          <a href="mailto:yk1994818@gmail.com">yk1994818@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 KK AI Notes · KK Creator OS Desktop Workbench</span>
+        <span>Official APIs only · Local Windows DPAPI storage</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
